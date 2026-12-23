@@ -1,0 +1,11 @@
+[package]
+name = "asyncflow"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+asyncflow-state = { path = "../asyncflow-state", version = "0.1.0" }
+dashmap = "6.1"
+flume = { workspace = true }
+futures = { workspace = true }
+pin-project-lite = "0.2"

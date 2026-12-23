@@ -2,7 +2,8 @@
 resolver = "3"
 
 members = [
-    "asyncflow-state"
+    "asyncflow-core",
+    "asyncflow-state",
 ]
 
 [workspace.dependencies]
