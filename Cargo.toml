@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+
+members = [
+    "asyncflow-state"
+]
+
+[workspace.dependencies]
+futures = "0.3.34"
+flume = "0.12"
+thiserror = "2.0"
