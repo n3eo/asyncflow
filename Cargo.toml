@@ -2,6 +2,7 @@
 resolver = "3"
 
 members = [
+    "asyncflow",
     "asyncflow-core",
     "asyncflow-state",
 ]
@@ -9,4 +10,11 @@ members = [
 [workspace.dependencies]
 futures = "0.3.34"
 flume = "0.12"
-thiserror = "2.0"
+thiserror = "2.0.27"
+
+[workspace.package]
+edition = "2024"
+authors = ["Nico Rumsch <nico@acupof.xyz>"]
+description = "Runtime-independent asynchronous stream routing and mapping"
+license = "Apache-2.0"
+repository = "https://github.com/n3eo/asyncflow"

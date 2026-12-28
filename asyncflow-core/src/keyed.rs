@@ -21,7 +21,7 @@ pub trait AsyncStreamExt: Stream + Sized {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow::{AsyncKeyedStreamExt, AsyncStreamExt};
+    /// use asyncflow_core::{AsyncKeyedStreamExt, AsyncStreamExt};
     /// use futures::{executor::block_on, stream};
     ///
     /// let input = stream::iter(vec![1, 2, 3]);
@@ -65,7 +65,7 @@ pub trait AsyncKeyedStreamExt: Stream + Sized {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow::{AsyncKeyedStreamExt, AsyncStreamExt};
+    /// use asyncflow_core::{AsyncKeyedStreamExt, AsyncStreamExt};
     /// use asyncflow_state::state::Key;
     /// use futures::{executor::block_on, stream};
     ///
@@ -92,7 +92,7 @@ pub trait AsyncKeyedStreamExt: Stream + Sized {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow::{AsyncKeyedStreamExt, AsyncStreamExt};
+    /// use asyncflow_core::{AsyncKeyedStreamExt, AsyncStreamExt};
     /// use futures::{executor::block_on, stream};
     ///
     /// let input = stream::iter(vec![1, 2, 3]);

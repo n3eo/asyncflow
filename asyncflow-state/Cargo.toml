@@ -1,11 +1,12 @@
 [package]
 name = "asyncflow-state"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
 rust-version = "1.85"
-license = "Apache-2.0"
 description = "Typed per-key state for asyncflow streams"
-repository = "https://github.com/n3eo/asyncflow"
 
 [dependencies]
 thiserror = { workspace = true }
