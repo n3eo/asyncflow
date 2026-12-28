@@ -1,4 +1,39 @@
 //! Wrappers that associate data with its event timestamp.
+//!
+//! # Stream example
+//!
+//! ```
+//! use asyncflow::{EventTimeRecord, WithEventTime};
+//! use futures::{StreamExt, executor::block_on, stream};
+//!
+//! #[derive(Debug, PartialEq)]
+//! struct Reading {
+//!     value: i32,
+//!     event_time: u64,
+//! }
+//!
+//! impl WithEventTime for Reading {
+//!     fn get_event_time(&self) -> u64 {
+//!         self.event_time
+//!     }
+//! }
+//!
+//! let readings = stream::iter([
+//!     Reading { value: 10, event_time: 100 },
+//!     Reading { value: 20, event_time: 200 },
+//! ]);
+//!
+//! let records = block_on(
+//!     readings
+//!         .map(EventTimeRecord::from)
+//!         .inspect(|record| println!("event time: {}", record.get_event_time()))
+//!         .collect::<Vec<_>>(),
+//! );
+//!
+//! assert_eq!(records.len(), 2);
+//! assert_eq!(records[0].get_event_time(), 100);
+//! assert_eq!(records[1].get_event_time(), 200);
+//! ```
 
 use std::ops::{Deref, DerefMut};
 
