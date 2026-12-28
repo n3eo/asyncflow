@@ -36,12 +36,14 @@ use thiserror::Error;
 /// # Examples
 ///
 /// ```
-/// use asyncflow_state::state::State;
+/// use asyncflow_state::state::{Key, State};
+///
+/// static MESSAGE: Key<String> = Key::new("message");
 ///
 /// let mut state = State::new();
-/// state.put::<String>("message", "hello".to_owned());
+/// state.put(MESSAGE, "hello".to_owned());
 ///
-/// assert_eq!(state.get::<String>("message").unwrap().map(String::as_str), Some("hello"));
+/// assert_eq!(state.get(MESSAGE).unwrap().map(String::as_str), Some("hello"));
 /// ```
 #[derive(Default)]
 pub struct State {
@@ -97,9 +99,9 @@ impl State {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow_state::state::State;
+    /// use asyncflow_state::state::{Key, State};
     ///
-    /// let state = State::new();
+    /// let mut state = State::new();
     ///
     /// assert!(state.is_empty());
     /// ```
@@ -114,13 +116,15 @@ impl State {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow_state::state::State;
+    /// use asyncflow_state::state::{Key, State};
+    ///
+    /// static MESSAGE: Key<String> = Key::new("message");
     ///
     /// let mut state = State::new();
-    /// state.put::<String>("message", "hello".to_owned());
-    /// state.put::<String>("message", "goodbye".to_owned());
+    /// state.put(MESSAGE, "hello".to_owned());
+    /// state.put(MESSAGE, "goodbye".to_owned());
     ///
-    /// assert_eq!(state.get::<String>("message").unwrap().map(String::as_str), Some("goodbye"));
+    /// assert_eq!(state.get(MESSAGE).unwrap().map(String::as_str), Some("goodbye"));
     /// ```
     pub fn put<T: Send + Sync + 'static>(&mut self, key: impl Into<Key<T>>, value: T) {
         let key = key.into();

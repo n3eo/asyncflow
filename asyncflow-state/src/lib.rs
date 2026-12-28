@@ -1,6 +1,6 @@
 //! Owned, type-erased state for keyed async streams.
 //!
-//! [`state::State`] stores values behind [`state::key::Key<T>`], which carries the
+//! [`state::State`] stores values behind [`state::Key`], which carries the
 //! expected value type at compile time and performs checked downcasting on access.
 //! Each key in a keyed stream owns an independent `State`.
 //!

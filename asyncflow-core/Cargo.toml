@@ -2,6 +2,10 @@
 name = "asyncflow"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Runtime-independent async stream routing and parallel mapping"
+repository = "https://github.com/n3eo/asyncflow"
 
 [dependencies]
 asyncflow-state = { path = "../asyncflow-state", version = "0.1.0" }
