@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.1.0 - 2026-12-28
+
+### Added
+
+- Keyed asynchronous streams with independent, typed per-key state.
+- Runtime-independent stream routing using `flume` channels.
+- Stream duplication, hash-based splitting, and round-robin merging.
+- Event-timestamp wrappers through `WithEventTime` and `EventTimeRecord`.
+- Re-exports of `futures` and `flume` from `asyncflow` for stream and channel utilities.
+- Usage and API documentation with keyed-stream, routing, channel-stream, and event-time examples.
+- CI workflow for formatting, checks, Clippy, tests, dependency audits, MSRV, documentation, and approved crates.io publishing.
