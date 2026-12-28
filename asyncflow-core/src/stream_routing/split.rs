@@ -117,7 +117,7 @@ mod tests {
     use futures::{StreamExt, executor::block_on, stream};
 
     use super::*;
-    use crate::{DeMux, DeMuxError};
+    use crate::{Merge, RoutingError};
 
     #[test]
     fn split_routes_items_by_hash_modulo() {
@@ -177,7 +177,7 @@ mod tests {
         let items: Vec<_> = block_on(other.collect());
 
         assert!(items.iter().any(|item| {
-            matches!(item, Err(DeMuxError::OutputDropped { output }) if *output == output_index)
+            matches!(item, Err(RoutingError::OutputDropped { output }) if *output == output_index)
         }));
     }
 

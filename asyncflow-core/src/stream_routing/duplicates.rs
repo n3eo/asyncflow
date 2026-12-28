@@ -9,18 +9,18 @@ use super::{
 };
 
 /// Duplicates every source item into multiple channel-backed streams.
-pub trait Mux: Stream + Sized {
+pub trait Duplicates: Stream + Sized {
     /// Returns `times` streams, each receiving a clone of every source item.
     ///
     /// Polling an output drives the shared source; no background task or async
     /// runtime is required. Items must implement [`Clone`].
-    fn multiply(self, times: usize) -> Vec<ChannelStream<Self::Item>>
+    fn duplicates(self, times: usize) -> Vec<ChannelStream<Self::Item>>
     where
         Self: 'static,
         Self::Item: Clone + 'static,
     {
         let (senders, receivers) = channels(times);
-        let driver = shared_driver(Box::new(MultiplyDriver {
+        let driver = shared_driver(Box::new(DuplicatesDriver {
             source: Source::new(self),
             senders,
         }));
@@ -32,15 +32,15 @@ pub trait Mux: Stream + Sized {
     }
 }
 
-impl<S> Mux for S where S: Stream {}
+impl<S> Duplicates for S where S: Stream {}
 
 /// Routes one source item to every output channel.
-struct MultiplyDriver<S, T> {
+struct DuplicatesDriver<S, T> {
     source: Source<S>,
     senders: Vec<Sender<T>>,
 }
 
-impl<S, T> Driver for MultiplyDriver<S, T>
+impl<S, T> Driver for DuplicatesDriver<S, T>
 where
     S: Stream<Item = T> + 'static,
     T: Clone + 'static,
@@ -81,11 +81,11 @@ mod tests {
     use futures::{StreamExt, executor::block_on, stream};
 
     use super::*;
-    use crate::{DeMux, DeMuxError};
+    use crate::{Merge, RoutingError};
 
     #[test]
-    fn multiply_duplicates_every_item() {
-        let outputs = stream::iter(vec![1, 2, 3]).multiply(2);
+    fn duplicates_clones_every_item() {
+        let outputs = stream::iter(vec![1, 2, 3]).duplicates(2);
         let items = block_on(async {
             outputs
                 .combine()
@@ -101,7 +101,7 @@ mod tests {
 
     #[test]
     fn dropped_output_returns_an_error() {
-        let mut outputs = stream::iter(vec![1, 2, 3]).multiply(2);
+        let mut outputs = stream::iter(vec![1, 2, 3]).duplicates(2);
         let dropped = outputs.remove(0);
         let remaining = outputs.remove(0);
         drop(dropped);
@@ -111,13 +111,13 @@ mod tests {
         assert!(
             items
                 .iter()
-                .any(|item| { matches!(item, Err(DeMuxError::OutputDropped { output: 0 })) })
+                .any(|item| { matches!(item, Err(RoutingError::OutputDropped { output: 0 })) })
         );
     }
 
     #[test]
     fn outputs_can_be_consumed_independently() {
-        let mut outputs = stream::iter(vec![1, 2, 3]).multiply(2);
+        let mut outputs = stream::iter(vec![1, 2, 3]).duplicates(2);
         let first = outputs.remove(0);
         let second = outputs.remove(0);
 
@@ -144,7 +144,7 @@ mod tests {
 
     #[test]
     fn zero_outputs_produce_an_empty_combined_stream() {
-        let outputs = stream::iter(vec![1, 2, 3]).multiply(0);
+        let outputs = stream::iter(vec![1, 2, 3]).duplicates(0);
         let items = block_on(outputs.combine().collect::<Vec<_>>());
 
         assert!(items.is_empty());

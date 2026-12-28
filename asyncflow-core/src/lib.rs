@@ -1,5 +1,5 @@
-mod de_mux;
 mod keyed;
+mod stream_routing;
 
-pub use de_mux::{ChannelStream, Combine, DeMux, DeMuxError, Mux, Split};
 pub use keyed::{AsyncKeyedStreamExt, AsyncStreamExt};
+pub use stream_routing::{ChannelStream, Combine, Duplicates, Merge, RoutingError, Split};

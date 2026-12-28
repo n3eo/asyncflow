@@ -32,7 +32,7 @@ pub(crate) trait Driver {
 
 /// A pinned source stream shared by all outputs of one adapter.
 ///
-/// `multiply` and `split` each own one `Source` inside their driver. Pinning is
+/// `duplicates` and `split` each own one `Source` inside their driver. Pinning is
 /// necessary because polling a `Stream` requires `Pin<&mut S>`, and some streams
 /// must not move after polling starts. Boxing provides a stable address without
 /// requiring callers to provide an `Unpin` stream.

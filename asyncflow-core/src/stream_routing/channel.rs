@@ -7,7 +7,7 @@ use flume::Receiver;
 use futures::Stream;
 
 use super::{
-    DeMuxError,
+    RoutingError,
     driver::{DriverStatus, SharedDriver},
 };
 
@@ -57,7 +57,7 @@ impl<T: 'static> From<Receiver<T>> for ChannelStream<T> {
 }
 
 impl<T: 'static> Stream for ChannelStream<T> {
-    type Item = Result<T, DeMuxError>;
+    type Item = Result<T, RoutingError>;
 
     /// Polls the shared source before receiving from this output's channel.
     ///
@@ -77,7 +77,7 @@ impl<T: 'static> Stream for ChannelStream<T> {
             Some(DriverStatus::Done) => self.done = true,
             Some(DriverStatus::Error(output)) => {
                 self.failed = true;
-                return Poll::Ready(Some(Err(DeMuxError::output_dropped(output))));
+                return Poll::Ready(Some(Err(RoutingError::output_dropped(output))));
             }
             Some(DriverStatus::Item | DriverStatus::Pending) | None => {}
         }

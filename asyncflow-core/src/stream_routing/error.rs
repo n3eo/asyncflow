@@ -1,14 +1,14 @@
 use thiserror::Error;
 
-/// An error produced by a de_mux stream.
+/// An error produced by a stream-routing operation.
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
-pub enum DeMuxError {
+pub enum RoutingError {
     /// An output channel was dropped before it could receive an item.
     #[error("output {output} was dropped")]
     OutputDropped { output: usize },
 }
 
-impl DeMuxError {
+impl RoutingError {
     /// Creates an error for a dropped output.
     pub(crate) fn output_dropped(output: usize) -> Self {
         Self::OutputDropped { output }

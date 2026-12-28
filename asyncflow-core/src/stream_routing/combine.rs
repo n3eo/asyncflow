@@ -6,21 +6,21 @@ use std::{
 
 use futures::Stream;
 
-use super::{ChannelStream, DeMuxError};
+use super::{ChannelStream, RoutingError};
 
 /// Merges channel-backed streams by polling them round-robin.
-pub trait DeMux<T: 'static>: IntoIterator<Item = ChannelStream<T>> + Sized {
+pub trait Merge<T: 'static>: IntoIterator<Item = ChannelStream<T>> + Sized {
     /// Combines these streams into one stream.
     ///
     /// Active streams are polled in round-robin order. Normally completed
     /// streams are removed after their buffered items are drained. Errors from
-    /// dropped output channels are forwarded as [`DeMuxError`] items.
+    /// dropped output channels are forwarded as [`RoutingError`] items.
     fn combine(self) -> Combine<T> {
         Combine::new(self)
     }
 }
 
-impl<T: 'static, I> DeMux<T> for I where I: IntoIterator<Item = ChannelStream<T>> {}
+impl<T: 'static, I> Merge<T> for I where I: IntoIterator<Item = ChannelStream<T>> {}
 
 /// A stream that merges channel-backed streams.
 ///
@@ -28,7 +28,7 @@ impl<T: 'static, I> DeMux<T> for I where I: IntoIterator<Item = ChannelStream<T>
 /// removing the next stream from the front and returning it to the back.
 /// Moving a pinned stream moves only its box pointer, not the stream itself.
 /// Normally completed streams are not returned to the queue. A dropped output
-/// channel is different: it produces [`DeMuxError::OutputDropped`] rather than
+/// channel is different: it produces [`RoutingError::OutputDropped`] rather than
 /// being silently treated as normal completion.
 ///
 /// An index-based round-robin could avoid these queue operations, but it would
@@ -54,7 +54,7 @@ impl<T: 'static> Combine<T> {
 }
 
 impl<T: 'static> Stream for Combine<T> {
-    type Item = Result<T, DeMuxError>;
+    type Item = Result<T, RoutingError>;
 
     /// Polls each active stream once, rotating the queue after every poll.
     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
