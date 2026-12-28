@@ -9,3 +9,4 @@ dashmap = "6.1"
 flume = { workspace = true }
 futures = { workspace = true }
 pin-project-lite = "0.2"
+thiserror = { workspace = true }

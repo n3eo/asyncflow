@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Split: hash-modulo messages</title>
+  <desc id="desc">Multiple items flow through SplitDriver. Each complete item is sent to exactly one output channel selected by hash(key(item)) modulo N.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}.source{fill:#e0f2fe;stroke:#0284c7}.driver{fill:#ede9fe;stroke:#7c3aed}.channel{fill:#ecfdf5;stroke:#059669}.output{fill:#fff7ed;stroke:#ea580c}
+      .title{font:700 25px sans-serif;fill:#0f172a;text-anchor:middle}.label{font:600 19px sans-serif;fill:#0f172a;text-anchor:middle}.small{font:15px sans-serif;fill:#334155;text-anchor:middle}
+      .message{fill:none;stroke:#059669;stroke-width:3;marker-end:url(#message-arrow)}.message-b{fill:none;stroke:#0891b2;stroke-width:3;marker-end:url(#message-b-arrow)}.message-c{fill:none;stroke:#9333ea;stroke-width:3;marker-end:url(#message-c-arrow)}.unused{fill:none;stroke:#cbd5e1;stroke-width:2;stroke-dasharray:5 7}
+      .poll{fill:none;stroke:#7c3aed;stroke-width:3;stroke-dasharray:10 8;marker-end:url(#poll-arrow);opacity:0}
+      .poll-a{animation:poll-a 2.8s ease-in-out infinite}.poll-b{animation:poll-b 2.8s ease-in-out infinite}.poll-c{animation:poll-c 2.8s ease-in-out infinite}
+      .legend{font:600 15px sans-serif;fill:#334155}.note{font:15px sans-serif;fill:#475569;text-anchor:middle}
+      @keyframes dash{to{stroke-dashoffset:-18}}
+      @keyframes poll-a{0%,28%{opacity:1}29%,100%{opacity:0}}
+      @keyframes poll-b{0%,33%{opacity:0}34%,61%{opacity:1}62%,100%{opacity:0}}
+      @keyframes poll-c{0%,66%{opacity:0}67%,94%{opacity:1}95%,100%{opacity:0}}
+      @media(prefers-reduced-motion:reduce){.poll{animation:none;opacity:0}}
+    </style>
+    <marker id="poll-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#7c3aed"/></marker>
+    <marker id="message-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#059669"/></marker>
+    <marker id="message-b-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#0891b2"/></marker>
+    <marker id="message-c-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#9333ea"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="620" rx="18"/>
+  <text x="500" y="42" class="title">split: items → hash(key) mod N</text>
+
+  <rect class="box source" x="55" y="120" width="210" height="110"/>
+  <text x="160" y="160" class="label">Original stream</text><text x="160" y="188" class="small">Pinned Source&lt;S&gt;</text>
+  <rect class="box driver" x="385" y="110" width="230" height="130"/>
+  <text x="500" y="150" class="label">SplitDriver</text><text x="500" y="178" class="small">key(item) → hash → % N</text><text x="500" y="204" class="small">send to one selected sender</text>
+
+  <rect class="box channel" x="760" y="85" width="190" height="65"/><text x="855" y="112" class="label">Output 0 · item A</text><text x="855" y="135" class="small">hash A mod N = 0</text>
+  <rect class="box channel" x="760" y="180" width="190" height="65"/><text x="855" y="207" class="label">Output 1 · item B</text><text x="855" y="230" class="small">hash B mod N = 1</text>
+  <rect class="box channel" x="760" y="275" width="190" height="65"/><text x="855" y="302" class="label">Output N−1 · item C</text><text x="855" y="325" class="small">hash C mod N = N−1</text>
+
+  <!-- Any output can poll the same shared SplitDriver and pinned source. -->
+  <path class="poll poll-a" d="M760 117L700 90L615 135"/>
+  <path class="poll poll-b" d="M760 212L700 250L615 175"/>
+  <path class="poll poll-c" d="M760 307L700 350L615 215"/>
+  <path class="poll poll-a" d="M385 175L265 175"/>
+  <path class="poll poll-b" d="M385 175L265 175"/>
+  <path class="poll poll-c" d="M385 175L265 175"/>
+
+  <!-- One shared source -> driver message path, followed by per-item branches. -->
+  <path class="message" d="M265 175L385 175"/>
+  <path class="message" d="M615 145L750 117"/>
+  <path class="message-b" d="M615 175L750 212"/>
+  <path class="message-c" d="M615 205L750 307"/>
+
+  <circle r="7" fill="#059669"><animateMotion dur="2.8s" begin=".7s" repeatCount="indefinite" path="M265 145L500 145L750 117"/></circle>
+  <circle r="7" fill="#0891b2"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M265 175L500 175L750 212"/></circle>
+  <circle r="7" fill="#9333ea"><animateMotion dur="2.8s" begin="2.1s" repeatCount="indefinite" path="M265 205L500 205L750 307"/></circle>
+
+  <line x1="55" y1="475" x2="105" y2="475" class="poll"/><text x="120" y="481" class="legend">Purple arrows: any output → shared SplitDriver → source</text>
+  <line x1="55" y1="510" x2="105" y2="510" class="message"/><text x="120" y="516" class="legend">Item A message</text>
+  <line x1="290" y1="510" x2="340" y2="510" class="message-b"/><text x="355" y="516" class="legend">Item B message</text>
+  <line x1="525" y1="510" x2="575" y2="510" class="message-c"/><text x="590" y="516" class="legend">Item C message</text>
+  <text x="500" y="550" class="note">Any output’s poll drives the same SplitDriver and pinned source—not only Output 0.</text>
+  <text x="500" y="578" class="note">Green paths deliver messages; purple paths only show polling.</text>
+</svg>

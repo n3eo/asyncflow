@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Combine: round-robin messages</title>
+  <desc id="desc">Ready items travel from output channels through Combine to the final stream in round-robin order. Closed streams are removed.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}.channel{fill:#ecfdf5;stroke:#059669}.combine{fill:#fef2f2;stroke:#dc2626}.final{fill:#f5f3ff;stroke:#7c3aed}
+      .title{font:700 25px sans-serif;fill:#0f172a;text-anchor:middle}.label{font:600 19px sans-serif;fill:#0f172a;text-anchor:middle}.small{font:15px sans-serif;fill:#334155;text-anchor:middle}
+      .message{fill:none;stroke:#059669;stroke-width:3;marker-end:url(#message-arrow)}
+      .poll{fill:none;stroke:#7c3aed;stroke-width:3;stroke-dasharray:10 8;marker-end:url(#poll-arrow);animation:dash 1s linear infinite;opacity:0}
+      .poll-1{animation:poll-one 2.4s ease-in-out infinite}.poll-2{animation:poll-two 2.4s ease-in-out infinite}.poll-n{animation:poll-n 2.4s ease-in-out infinite}
+      .legend{font:600 15px sans-serif;fill:#334155}.note{font:15px sans-serif;fill:#475569;text-anchor:middle}
+      @keyframes dash{to{stroke-dashoffset:-18}}
+      @keyframes poll-one{0%,28%{opacity:1}29%,100%{opacity:0}}
+      @keyframes poll-two{0%,33%{opacity:0}34%,61%{opacity:1}62%,100%{opacity:0}}
+      @keyframes poll-n{0%,66%{opacity:0}67%,94%{opacity:1}95%,100%{opacity:0}}
+      @media(prefers-reduced-motion:reduce){.poll{animation:none;opacity:0}.message circle{display:none}}
+    </style>
+    <marker id="message-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#059669"/></marker>
+    <marker id="poll-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="620" rx="18"/>
+  <text x="500" y="42" class="title">combine: round-robin → one stream</text>
+
+  <rect class="box channel" x="55" y="90" width="220" height="70"/><text x="165" y="118" class="label">Output 1</text><text x="165" y="143" class="small">first in rotation</text>
+  <rect class="box channel" x="55" y="200" width="220" height="70"/><text x="165" y="228" class="label">Output 2</text><text x="165" y="253" class="small">second in rotation</text>
+  <rect class="box channel" x="55" y="310" width="220" height="70"/><text x="165" y="338" class="label">Output N</text><text x="165" y="363" class="small">next active stream</text>
+
+  <rect class="box combine" x="405" y="175" width="220" height="170"/>
+  <text x="515" y="215" class="label">Combine</text><text x="515" y="245" class="small">VecDeque of active streams</text><text x="515" y="272" class="small">pop → rotate ready items</text><text x="515" y="299" class="small">remove closed streams</text>
+  <rect class="box final" x="765" y="225" width="180" height="75"/><text x="855" y="255" class="label">Final stream</text><text x="855" y="280" class="small">consumer items</text>
+
+  <!-- Polling: final stream -> Combine -> selected output. -->
+  <path class="poll poll-1" d="M765 250L705 200L625 215"/>
+  <path class="poll poll-1" d="M405 215L285 125"/>
+  <path class="poll poll-2" d="M765 265L705 265L625 260"/>
+  <path class="poll poll-2" d="M405 260L285 235"/>
+  <path class="poll poll-n" d="M765 280L705 320L625 305"/>
+  <path class="poll poll-n" d="M405 305L285 345"/>
+
+  <path class="message" d="M275 125L395 205"/><path class="message" d="M275 235L395 235"/><path class="message" d="M275 345L395 285"/>
+  <path class="message" d="M625 260L760 260"/>
+
+  <circle r="7" fill="#059669"><animateMotion dur="2.4s" repeatCount="indefinite" path="M275 125L395 205L515 235L625 260L760 260"/></circle>
+  <circle r="7" fill="#059669"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite" path="M275 235L395 235L515 235L625 260L760 260"/></circle>
+  <circle r="7" fill="#059669"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M275 345L395 285L515 235L625 260L760 260"/></circle>
+
+  <line x1="70" y1="465" x2="120" y2="465" class="poll poll-1" style="animation:none;opacity:1"/><text x="135" y="471" class="legend">Purple arrows: final stream → Combine → selected output</text>
+  <line x1="500" y1="465" x2="550" y2="465" class="message"/><text x="565" y="471" class="legend">Green arrow: ready item flow</text>
+  <text x="500" y="515" class="note">Initial poll: the consumer polls the final stream, then Combine, then the front output.</text>
+  <text x="500" y="545" class="note">Polling the final stream drives Combine and the selected output in that order.</text>
+  <text x="500" y="575" class="note">Active streams rotate after each item; closed streams are removed.</text>
+
+</svg>
