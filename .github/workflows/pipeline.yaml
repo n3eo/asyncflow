@@ -141,16 +141,18 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: stable-${{ runner.os }}
-      - name: Package asyncflow-state
-        run: cargo package -p asyncflow-state --locked
-      - name: Publish asyncflow-state
-        run: cargo publish -p asyncflow-state --locked --all-features
-      - name: Package asyncflow
-        run: cargo package -p asyncflow --locked
-      - name: Publish asyncflow
-        run: cargo publish -p asyncflow --locked --all-features
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - name: Package and publish workspace crates in dependency order
+        run: |
+          cargo publish \
+            -p asyncflow-state \
+            -p asyncflow-core \
+            -p asyncflow \
+            --all-features --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
