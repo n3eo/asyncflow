@@ -1,0 +1,17 @@
+[package]
+name = "asyncflow-core-old"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.88"
+description = "Reference-only legacy asyncflow stream routing and mapping implementation"
+
+[dependencies]
+asyncflow-state = { path = "../asyncflow-state", version = "0.1.0" }
+dashmap = "6.1"
+flume = { workspace = true }
+futures = { workspace = true }
+pin-project-lite = "0.2"
+thiserror = { workspace = true }

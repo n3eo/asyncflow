@@ -3,7 +3,7 @@
 //! # Stream example
 //!
 //! ```
-//! use asyncflow_core::{EventTimeRecord, WithEventTime};
+//! use asyncflow_core_old::{EventTimeRecord, WithEventTime};
 //! use futures::{StreamExt, executor::block_on, stream};
 //!
 //! #[derive(Debug, PartialEq)]
@@ -44,7 +44,7 @@ use std::ops::{Deref, DerefMut};
 /// # Examples
 ///
 /// ```
-/// use asyncflow_core::{EventTimeRecord, WithEventTime};
+/// use asyncflow_core_old::{EventTimeRecord, WithEventTime};
 ///
 /// #[derive(Debug, PartialEq)]
 /// struct Reading {
@@ -86,7 +86,7 @@ impl<T> EventTimeRecord<T> {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow_core::{EventTimeRecord, WithEventTime};
+    /// use asyncflow_core_old::{EventTimeRecord, WithEventTime};
     ///
     /// struct Timestamp(u64);
     ///

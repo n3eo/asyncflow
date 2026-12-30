@@ -1,0 +1,1 @@
+With changes to this folder always keep the generated `svg`-files updated to reflect the current architecture/implementation.
