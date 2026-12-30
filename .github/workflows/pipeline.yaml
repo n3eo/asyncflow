@@ -96,7 +96,7 @@ jobs:
           cache-bin: true
       - name: Install cargo-audit
         run: cargo install cargo-audit --locked
-      - run: cargo audit --locked
+      - run: cargo audit
 
   # Verify the workspace still compiles at the declared minimum Rust version.
   msrv:
