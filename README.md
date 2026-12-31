@@ -236,18 +236,6 @@ fn main() {
 
 Each routing adapter owns one pinned source and one shared driver. Polling an output polls that driver before receiving from the output's channel. The channels buffer routed items so outputs can be consumed by the same task.
 
-### Duplication
-
-![Duplication routes one source item to every output channel](asyncflow-core/src/stream_routing/duplicates.svg)
-
-### Hash-based splitting
-
-![Splitting routes each item to one hash-selected output](asyncflow-core/src/stream_routing/split.svg)
-
-### Round-robin merging
-
-![Combining polls active output streams round-robin](asyncflow-core/src/stream_routing/combine.svg)
-
 ## Execution model and limitations
 
 ### Single-task execution

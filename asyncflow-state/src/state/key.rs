@@ -1,8 +1,9 @@
-//! Typed keys used to access values in [`super::State`].
+//! Typed keys used to access values in [`super::HashMapState`].
 
 use std::marker::PhantomData;
 
-/// A typed identifier for a value stored in [`super::State`].
+/// A typed identifier for a value stored in a state backend such as
+/// [`super::HashMapState`].
 ///
 /// The type parameter is carried by [`PhantomData`], so the key does not own a
 /// value of `T`. A key can also be created from a string; a lookup with a
@@ -11,10 +12,10 @@ use std::marker::PhantomData;
 /// # Examples
 ///
 /// ```
-/// use asyncflow_state::state::{Key, State};
+/// use asyncflow_state::state::{Key, HashMapState};
 ///
 /// static COUNT: Key<u32> = Key::new("count");
-/// let mut state = State::new();
+/// let mut state = HashMapState::new();
 /// state.put(COUNT, 42);
 ///
 /// assert_eq!(state.get(COUNT).unwrap(), Some(&42));
@@ -35,9 +36,9 @@ impl<T: 'static> Key<T> {
     /// # Examples
     ///
     /// ```
-    /// use asyncflow_state::state::{Key, State};
+    /// use asyncflow_state::state::{Key, HashMapState};
     ///
-    /// let mut state = State::new();
+    /// let mut state = HashMapState::new();
     /// state.put(Key::new("answer"), 42_u32);
     ///
     /// assert_eq!(state.get::<u32>(Key::new("answer")).unwrap(), Some(&42));

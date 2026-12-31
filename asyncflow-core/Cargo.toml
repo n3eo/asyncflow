@@ -6,12 +6,10 @@ authors.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version = "1.88"
-description = "Runtime-independent async stream routing and mapping"
+description = "Runtime-independent async stream processing traits"
 
 [dependencies]
 asyncflow-state = { path = "../asyncflow-state", version = "0.1.0" }
-dashmap = "6.1"
 flume = { workspace = true }
 futures = { workspace = true }
-pin-project-lite = "0.2"
 thiserror = { workspace = true }

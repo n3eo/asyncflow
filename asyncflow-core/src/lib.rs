@@ -1,38 +1,30 @@
-mod event_time;
-mod keyed;
-mod stream_routing;
+//! Stream processing API.
+//!
+//! Unkeyed streams use [`futures::StreamExt`] directly. Keyed streams are
+//! created with [`KeyByExt::key_by`], which wraps the source in a
+//! [`KeyedStream`]: its inherent methods (`map`, `filter`, `inspect`,
+//! `filter_map`, `unkey`) inject per-key state and shadow the same-named
+//! [`futures::StreamExt`] methods during method resolution, so keyed pipelines
+//! need no fully qualified syntax. Each stateful keyed operation selects its
+//! own `StateStore + Default` backend, with `HashMapState` providing the
+//! in-memory option from `asyncflow-state`. The parallel task driver
+//! ([`IntoParallelStream`], [`PartitionedStream`]) routes keyed streams across
+//! runtime tasks through bounded `flume` channels; its operators are inherent
+//! methods on [`PartitionedStream`] and shadow [`futures::StreamExt`] the same
+//! way. Stream cloning ([`CloneStream`]) broadcasts shared
+//! [`std::sync::Arc`] items or independent owned clones through pull-based
+//! `flume` channels. Runtime adapters ([`TaskSpawner`] implementations) live
+//! in runtime adapter crates.
 
-/// Re-export of the `futures` crate for stream utilities and executors.
-///
-/// ```
-/// use asyncflow_core::futures::{StreamExt, executor::block_on, stream};
-///
-/// let values = block_on(stream::iter([1, 2, 3]).map(|value| value * 2).collect::<Vec<_>>());
-/// assert_eq!(values, vec![2, 4, 6]);
-/// ```
+mod clone;
+mod keyed;
+mod parallel;
+mod task;
+
 pub use futures;
 
-/// Re-export of the `flume` crate for channel-backed stream pipelines.
-///
-/// ```
-/// use asyncflow_core::{ChannelStream, Merge, flume, futures::{StreamExt, executor::block_on}};
-///
-/// let (sender, receiver) = flume::unbounded();
-/// sender.send(42).unwrap();
-/// drop(sender);
-///
-/// let values = block_on(
-///     vec![ChannelStream::from(receiver)]
-///         .combine()
-///         .collect::<Vec<_>>(),
-/// )
-/// .into_iter()
-/// .collect::<Result<Vec<_>, _>>()
-/// .unwrap();
-/// assert_eq!(values, vec![42]);
-/// ```
-pub use flume;
+pub use clone::CloneStream;
 
-pub use event_time::{EventTimeRecord, WithEventTime};
-pub use keyed::{AsyncKeyedStreamExt, AsyncStreamExt};
-pub use stream_routing::{ChannelStream, Combine, Duplicates, Merge, RoutingError, Split};
+pub use keyed::{KeyByExt, Keyed, KeyedStream};
+pub use parallel::{IntoParallelStream, PartitionedStream};
+pub use task::{JoinError, SpawnError, TaskError, TaskSpawner};

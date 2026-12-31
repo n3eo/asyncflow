@@ -10,3 +10,6 @@ description = "Typed per-key state for asyncflow streams"
 
 [dependencies]
 thiserror = { workspace = true }
+
+[dev-dependencies]
+futures = { workspace = true }

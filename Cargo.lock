@@ -24,6 +24,7 @@ dependencies = [
 name = "asyncflow-state"
 version = "0.1.0"
 dependencies = [
+ "futures",
  "thiserror",
 ]
 
